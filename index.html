@@ -28,7 +28,7 @@
         </div>
     </header>
 
-    <!-- Content synchronized with camera-ready manuscript commit 0ba801b (2026-10-13). -->
+    <!-- Content checked against 403_DexHandover_Learning_Biman.pdf on 2026-12-01. -->
     <main id="main">
         <section class="hero container" aria-labelledby="project-title">
             <p class="conference">Conference on Robot Learning · 2026</p>
@@ -115,7 +115,7 @@
 
         <section id="results" class="section container" aria-labelledby="pose-results-title">
             <div class="section-heading"><p class="eyebrow">POSE GENERATION</p><h2 id="pose-results-title">Learning grasp pairs that leave room for transfer.</h2></div>
-            <div class="prose"><p>We evaluate one held-out object mesh from each of six categories. The input includes object geometry and approach directions sampled from validated pose pairs for that mesh. Although the test meshes are excluded from generator training, their validated directions are available because optimization covers all 701 objects.</p><p>The dataset baseline trains A-Net on single-hand Dexonomy grasps for the same object set and samples both hands independently. Learning from paired handover data reduces inter-hand interference and increases receiver clearance across all six evaluated categories.</p></div>
+            <div class="prose"><p>We evaluate one held-out object mesh from each of six categories, using 100 pairs of approach directions sampled from validated poses for each test mesh. The input includes object geometry and these approach directions. The test meshes are excluded from generator training.</p><p>The dataset baseline trains A-Net on single-hand Dexonomy grasps for the same object set and samples both hands independently. Learning from paired handover data reduces inter-hand interference and increases receiver clearance across all six evaluated categories.</p></div>
             <div class="table-wrapper" role="region" aria-label="Pose generation comparison; scroll horizontally to view all metrics" tabindex="0">
                 <table class="pose-comparison-table">
                     <caption>Hand-hand geometry on unseen object meshes</caption>
@@ -144,7 +144,7 @@
                     <tbody>
                         <tr><th scope="row">A-Net × 2</th><td>10.66</td><td>0.30</td><td>24.85</td><td>74.77</td></tr>
                         <tr><th scope="row">One-stage joint</th><td><strong>5.75</strong></td><td><strong>0.15</strong></td><td><strong>30.24</strong></td><td>67.61</td></tr>
-                        <tr><th scope="row">Two-stage (ours)</th><td>8.71</td><td>0.233</td><td>28.87</td><td><strong>75.78</strong></td></tr>
+                        <tr><th scope="row">Two-stage (ours)</th><td>8.71</td><td>0.23</td><td>28.87</td><td><strong>75.78</strong></td></tr>
                     </tbody>
                 </table>
             </div>
@@ -153,7 +153,7 @@
 
         <section id="simulation" class="section container" aria-labelledby="results-title">
             <div class="section-heading"><p class="eyebrow">SIMULATION</p><h2 id="results-title">From compatible poses to successful exchanges.</h2></div>
-            <div class="prose"><p>We evaluate the full pipeline on a held-out mesh from each of six categories, excluded from both pose-generator and policy training. Success requires a complete cycle of two consecutive exchanges. The RL policy improves success over PD tracking of the same reference trajectory in every evaluated category.</p></div>
+            <div class="prose"><p>We train one RL policy per category, jointly across that category's training objects. We evaluate the full pipeline using 100 sampled pose plans per category on a mesh excluded from both pose-generator and policy training. Success requires a complete cycle of two consecutive exchanges. The RL policy improves success over PD tracking of the same reference trajectory in every evaluated category.</p></div>
             <div class="table-wrapper" role="region" aria-label="Simulation success rates" tabindex="0">
                 <table class="simulation-table">
                     <caption>Simulated handover success rate (%)</caption>
